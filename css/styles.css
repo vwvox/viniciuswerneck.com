@@ -123,6 +123,35 @@ html.is-ready .block.is-on .s5 { transition-delay: .62s; }
 .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
 .hero-chips li { padding: 6px 12px; border-radius: 999px; background: #DCE3D6; color: #2E4A3B; font-size: 13px; font-weight: 700; }
 
+/* The single link to mirnaapp.com */
+.mirna-link-copy { top: max(calc(var(--topbar) + 16px), 18%); }
+.mirna-site {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 22px;
+  margin-top: 22px; padding: 18px 18px 18px 28px;
+  border-radius: 999px;
+  background: #2E4A3B; color: #FBFAF6; text-decoration: none;
+  box-shadow: 0 24px 50px rgba(46, 74, 59, .22);
+  transition: transform .25s var(--ease-spring), box-shadow .25s ease;
+}
+.mirna-site-text { display: flex; flex-direction: column; gap: 4px; }
+.mirna-site-label { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #DCE3D6; }
+.mirna-site-host { font-family: var(--font-serif); font-size: clamp(28px, 3.2vw, 38px); line-height: 1; letter-spacing: -0.01em; }
+.mirna-site-arrow {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #E3B23C; color: #2E4A3B;
+  transition: transform .25s var(--ease-spring);
+}
+.mirna-site-arrow .icon { width: 24px; height: 24px; stroke-width: 2.4; }
+.mirna-site:hover { transform: translateY(-3px); box-shadow: 0 30px 60px rgba(46, 74, 59, .28); }
+.mirna-site:hover .mirna-site-arrow { transform: translateX(4px); }
+.mirna-site:focus-visible { outline: 3px solid #2E4A3B; outline-offset: 5px; border-radius: 999px; }
+@media (max-width: 480px) {
+  .mirna-site { gap: 14px; padding: 14px 14px 14px 22px; }
+  .mirna-site-arrow { width: 46px; height: 46px; }
+}
+
 .mirna-demo { position: absolute; right: 7%; top: 24%; width: 360px; font-family: var(--font-text); }
 .demo-card { background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 30px 60px rgba(46, 74, 59, .2); display: flex; flex-direction: column; gap: 10px; color: #2F3431; }
 .demo-head { display: flex; align-items: center; gap: 10px; }

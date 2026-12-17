@@ -16,7 +16,6 @@ const els = {
   about: $('#about'),
   topbar: $('#topbar'),
   brand: $('#brand'),
-  githubTop: $('#github-top'),
   announce: $('#announce'),
   themeColor: $('meta[name="theme-color"]'),
 };
@@ -128,9 +127,10 @@ function show(i, { initial = false } = {}) {
     el.classList.toggle('is-current', k === i);
     el.setAttribute('aria-current', k === i ? 'true' : 'false');
   });
-  els.details.innerHTML = app.details(ctxFor(app));
+  // An app can skip the details below the fold; then scrolling down goes straight to About.
+  els.details.innerHTML = app.details ? app.details(ctxFor(app)) : '';
+  els.details.hidden = !app.details;
   watchVideos(els.details);
-  els.githubTop.href = githubFor(app);
   if (initial) return;
   els.announce.textContent = `Now showing ${app.name}`;
   history.replaceState(null, '', `#${app.id}`);
@@ -212,7 +212,7 @@ let guard = null;
 function scrollIntent() {
   if (state.unlocked || state.fanOpen) return false;
   guard = { start: Date.now(), last: Date.now() };
-  reveal(els.details);
+  reveal(els.details.hidden ? els.about : els.details);
   return true;
 }
 
@@ -264,7 +264,7 @@ document.addEventListener('click', (e) => {
   const action = target.dataset.action;
   if (action === 'more') {
     e.preventDefault();
-    reveal(els.details);
+    reveal(els.details.hidden ? els.about : els.details);
   } else if (action === 'about') {
     e.preventDefault();
     reveal(els.about);

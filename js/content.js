@@ -9,9 +9,10 @@ export const site = {
   aboutName: 'Vinicius',
   // About text, one string per paragraph. Simple HTML (links) is allowed.
   about: [
-    'Making apps is my hobby. I build them in my spare time, mostly for myself. Mirna is the first one I’m sharing publicly.',
-    'It’s open source and builds on <a href="https://github.com/fastrepl/anarlog">Anarlog</a>, so it exists thanks to people who shared their work first. Mine is here in the same spirit: use it, change it, learn from it.',
+    'Making apps is my hobby. I build them in my spare time, mostly for myself, one at a time and each with its own personality.',
+    'Mirna is the first one I’m sharing, and it has a home of its own now: <a href="https://mirnaapp.com">mirnaapp.com</a>.',
   ],
+  // The About text from before the pivot is kept in ./apps/mirna-full.js (aboutBefore).
   // Small print under the About text.
   note: 'Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, nothing that identifies you.',
   // Forwarded to a personal inbox through Namecheap's email forwarding.
