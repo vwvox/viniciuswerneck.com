@@ -1,7 +1,10 @@
-// Mirna: meeting notes on your Mac.
+// Mirna: meeting notes, now at mirnaapp.com.
 // Brand: Serra #2E4A3B, Sage #A9B8A3, Terra #B4532F, Ipê #E3B23C, Mist #F5F3EC,
 // Paper #FBFAF6, Moss #DCE3D6, Soapstone #2F3431. Fraunces headings, Figtree text.
 // Rule: the forest app icon and the wordmark never appear together. This page uses the wordmark only.
+//
+// For now this page is a single link to Mirna's own site. The full page it used to
+// show (features, video, screenshots, downloads) is archived in ./mirna-full.js.
 
 const wordmark = `<span aria-hidden="true">m<span class="idot">ı<span></span></span>rna</span><span class="visually-hidden">Mirna</span>`;
 
@@ -46,244 +49,32 @@ const cardArt = `
   <path d="M0 90 C 34 82, 66 80, 98 88 S 132 84, 142 86 L142 100 L0 100 Z" fill="#2E4A3B"/>
 </svg>`;
 
-const waveBars = ['-0.1', '-0.5', '-0.3', '-0.8', '-0.2', '-0.6', '-0.9', '-0.4', '-0.7', '-0.15']
-  .map((d) => `<span style="animation-delay: ${d}s"></span>`).join('');
-
 export default {
   id: 'mirna',
   number: '01',
   name: 'Mirna',
-  line: 'Meeting notes on your Mac',
+  line: 'Meeting notes',
   theme: { bg: '#F5F3EC', ink: '#2E4A3B', header: 'rgba(245, 243, 236, 0.9)' },
   nameFont: 'var(--font-serif)',
-  // Works for visitors once the repo is public.
-  github: 'https://github.com/vwvox/mirna',
-  // Download buttons show only while this is set.
-  download: {
-    url: 'https://github.com/vwvox/mirna/releases/latest/download/Mirna-mac-arm64.dmg',
-    note: 'Beta · Apple Silicon · macOS 15 or later',
-    // The APK sits on one fixed release, so new Mac releases don't break this link. Point it at a newer release when the APK is updated.
-    android: { url: 'https://github.com/vwvox/mirna/releases/download/v0.1.0-beta.4/Mirna-android-arm64.apk', note: 'Android 7 or later' },
-  },
+  url: 'https://mirnaapp.com',
   scene,
   cardArt,
 
-  hero: ({ icons, github, download }) => `
-    <div class="hero-copy mirna-copy">
+  hero: ({ icons }) => `
+    <div class="hero-copy mirna-copy mirna-link-copy">
       <span class="eyebrow s s1">No. 01 · Meeting notes</span>
       <h1 class="mirna-wordmark s s2">${wordmark}</h1>
       <div class="mistline s s2" aria-hidden="true"><span></span><span></span><span></span></div>
       <p class="mirna-tagline s s3">Every conversation, remembered.</p>
-      <p class="hero-sub s s4">Mirna listens to meetings, calls and voice notes, then writes clear notes, all on your own Mac.</p>
-      <ul class="hero-chips s s4" aria-label="Highlights">
-        <li>No meeting bot</li>
-        <li>Nothing leaves your Mac</li>
-        <li>No account</li>
-        <li>Open source</li>
-      </ul>
-      <div class="hero-actions s s5">
-        ${download ? `<a class="btn btn-solid" href="${download.url}" data-track="download-mirna-mac/hero">${icons.download} Download for Mac</a>` : ''}
-        ${download?.android ? `<a class="btn btn-outline" href="${download.android.url}" data-track="download-mirna-android/hero">${icons.download} Android</a>` : ''}
-        <button type="button" class="btn ${download ? 'btn-outline' : 'btn-solid'}" data-action="more">Know more ${icons.arrowDown}</button>
-        ${download?.android
-          ? `<a class="btn btn-outline btn-icon" href="${github}" aria-label="Source on GitHub" title="Source on GitHub">${icons.code}</a>`
-          : `<a class="btn btn-outline" href="${github}">${icons.code} GitHub</a>`}
-      </div>
-      ${download ? `<p class="hero-note s s5">${download.note}${download.android ? ` · Android app: ${download.android.note}` : ''}</p>` : ''}
-    </div>
-    <div class="mirna-demo s s5 hide-sm" aria-hidden="true">
-      <div class="float demo-card">
-        <div class="demo-head">
-          <span class="demo-label">Listening</span>
-          <span class="wave">${waveBars}</span>
-          <span class="demo-time">12:48</span>
-        </div>
-        <p class="demo-line l1"><b>Ana</b> So the launch moves to March?</p>
-        <p class="demo-line l2"><b>Rui</b> Yes, once the Android build is ready.</p>
-        <p class="demo-line l3"><b>Ana</b> Then I'll update the roadmap today.</p>
-        <div class="demo-notes">
-          <div class="demo-notes-head">
-            <span class="demo-label">${icons.sparkle} Notes</span>
-            <span class="demo-writing n0">Writing…</span>
-          </div>
-          <div class="demo-note n1"><span class="dot"></span>Launch moves to March</div>
-          <div class="demo-note n2"><span class="dot"></span>Depends on the Android build</div>
-          <div class="demo-note n3"><span class="box"></span>Ana updates the roadmap</div>
-        </div>
-      </div>
+      <a class="mirna-site s s4" href="https://mirnaapp.com" data-track="mirnaapp/hero">
+        <span class="mirna-site-text">
+          <span class="mirna-site-label">Mirna has its own home now</span>
+          <span class="mirna-site-host">mirnaapp.com</span>
+        </span>
+        <span class="mirna-site-arrow">${icons.arrowRight}</span>
+      </a>
     </div>`,
 
-  details: ({ icons, github, download }) => `
-    <div class="section details-mirna">
-      <div class="wrap stack">
-        <div class="intro">
-          <span class="eyebrow">Mirna · calm notes, kept close</span>
-          <h2 class="m-h2">Notes from every conversation, without giving them away.</h2>
-          <p class="d-lead">Mirna records a conversation, turns it into a transcript on your Mac and writes structured notes: a summary, the decisions and the next steps. Then you can ask it questions about that meeting, or about any past one. You decide what, if anything, ever touches the cloud.</p>
-        </div>
-
-        <figure class="m-video">
-          <video data-autoplay muted loop playsinline controls preload="none" width="1920" height="1080"
-            poster="assets/mirna/mirna-demo-poster.jpg"
-            aria-label="A 35-second demo: recording a made-up roadmap call, the transcript made on the Mac, the notes written, and a question answered, all without anything leaving the Mac.">
-            <source src="assets/mirna/mirna-demo.mp4" type="video/mp4">
-          </video>
-          <figcaption>35 seconds, from hitting record to asking what you missed. The meeting is made up.</figcaption>
-        </figure>
-
-        <div class="m-block">
-          <h3 class="m-h3">What it does</h3>
-          <div class="grid grid-3">
-            <article class="feature m-feature">
-              ${icons.chats}
-              <h3>Records any conversation</h3>
-              <p>It captures your microphone and your Mac's own audio, so Zoom, Meet, Teams, WhatsApp or a chat across the table all work the same way.</p>
-            </article>
-            <article class="feature m-feature">
-              ${icons.wave}
-              <h3>Transcribes in your language</h3>
-              <p>Speech becomes text on your Mac. Mirna spots the language and picks a model for it: Parakeet for 25 European languages, Qwen3-ASR for others like Mandarin, with pinyin if you want it.</p>
-            </article>
-            <article class="feature m-feature">
-              ${icons.voices}
-              <h3>Knows who said what</h3>
-              <p>It tells the voices apart, even people sharing one mic in the room, and lets you name them. It also removes your speakers' echo, so nothing is transcribed twice.</p>
-            </article>
-            <article class="feature m-feature">
-              ${icons.notes}
-              <h3>Writes the notes with you</h3>
-              <p>Jot a few rough notes during the call. Mirna combines them with the transcript into clear, structured notes.</p>
-            </article>
-            <article class="feature m-feature">
-              ${icons.ask}
-              <h3>Answers questions</h3>
-              <p>Ask what was decided, who owns what, or what you missed, in that meeting or in any past one.</p>
-            </article>
-            <article class="feature m-feature">
-              ${icons.phone}
-              <h3>Records on your phone too</h3>
-              <p>Mirna for Android records on the go, right from your lock screen. The audio goes to your Mac, encrypted, over your own Wi-Fi, and the notes come back to your phone.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="m-block">
-          <h3 class="m-h3">A closer look</h3>
-          <div class="grid grid-3 m-shots">
-            <figure>
-              <img src="assets/mirna/mirna-chinese-lesson.png" width="1024" height="849" loading="lazy" decoding="async"
-                alt="A Mirna transcript of a Chinese lesson, transcribed on the Mac by the Qwen3-ASR model, with pinyin shown above each Chinese character.">
-              <figcaption>A Mandarin lesson, with pinyin over the characters.</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/mirna/mirna-past-meetings.png" width="1024" height="945" loading="lazy" decoding="async"
-                alt="Mirna's chat answering two questions about past meetings, each answer linked to the note it came from.">
-              <figcaption>Questions about any past meeting, answered from your own notes.</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/mirna/mirna-android.png" width="857" height="835" loading="lazy" decoding="async"
-                alt="Two Android phones: one recording a lunch meeting from the lock screen, the other showing the finished notes that came back from the Mac.">
-              <figcaption>Record on your phone; the notes come back from your Mac.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="m-block">
-          <h3 class="m-h3">What makes it different</h3>
-          <div class="grid grid-3">
-            <article class="feature m-diff">
-              ${icons.noBot}
-              <h3>No bot joins your call</h3>
-              <p>Nobody sees a recorder appear in the participant list. Mirna listens through your own Mac, like your ears do.</p>
-            </article>
-            <article class="feature m-diff">
-              ${icons.lock}
-              <h3>Nothing leaves your Mac</h3>
-              <p>Audio, transcripts and notes stay on your computer by default. A local model writes the notes through Ollama, LM Studio or Apple Intelligence.</p>
-            </article>
-            <article class="feature m-diff">
-              ${icons.user}
-              <h3>No account, no tracking</h3>
-              <p>No sign-up, no analytics, no crash reports and no update checks. Open it and start recording.</p>
-            </article>
-            <article class="feature m-diff">
-              ${icons.shield}
-              <h3>A locked-down network</h3>
-              <p>Beyond your Mac and your local network, it only goes online to download a model you pick or to reach an AI provider you connect yourself. It never phones home.</p>
-            </article>
-            <article class="feature m-diff">
-              ${icons.sliders}
-              <h3>Your choice of AI</h3>
-              <p>Use a free local model, or any cloud provider with your own API key. There's no subscription and no middleman.</p>
-            </article>
-            <article class="feature m-diff">
-              ${icons.code}
-              <h3>Open source</h3>
-              <p>MIT-licensed and public on GitHub, so anyone can check what it does with your conversations.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="m-options">
-          <div class="intro">
-            <h3 class="m-h3">Local by default, cloud only if you choose</h3>
-            <p class="d-lead">Pick where transcripts are made and where notes are written. Today it's one setting for every meeting; a per-meeting switch is next.</p>
-          </div>
-          <div class="grid grid-3">
-            <article class="m-option opt-local">
-              <span class="tag tag-gold">Default</span>
-              <h4>Everything on your Mac</h4>
-              <p>Audio, transcript and notes never leave your Mac.</p>
-              <div class="m-rows">
-                <span><span>Transcribed on</span><b>Your Mac</b></span>
-                <span><span>Notes written on</span><b>Your Mac</b></span>
-              </div>
-            </article>
-            <article class="m-option opt-notes">
-              <span class="tag tag-serra">Option</span>
-              <h4>Cloud notes</h4>
-              <p>The transcript text goes to the AI provider you pick to write the notes. The audio stays on your Mac.</p>
-              <div class="m-rows">
-                <span><span>Transcribed on</span><b>Your Mac</b></span>
-                <span><span>Notes written by</span><b>Your AI provider</b></span>
-              </div>
-            </article>
-            <article class="m-option opt-stt">
-              <span class="tag tag-serra">Option</span>
-              <h4>Cloud transcription</h4>
-              <p>The audio goes to the speech service you pick to make the transcript.</p>
-              <div class="m-rows">
-                <span><span>Transcribed by</span><b>Your speech service</b></span>
-                <span><span>Notes written on</span><b>Your choice</b></span>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="intro">
-          <h3 class="m-h3">Where it's at</h3>
-          <p class="d-lead">${download
-            ? 'A public beta for Apple Silicon Macs. It works end to end, with rough edges. The first time you open it, macOS asks you to allow it in System Settings › Privacy & Security, because it isn\'t registered with Apple yet.'
-            : 'An early prototype for Apple Silicon Macs. It works end to end, with rough edges.'}${download?.android
-            ? ' Mirna for Android records on the go and sends each recording to your Mac over your own network; the Mac sends the notes back. It\'s a direct download (APK), not on the Play Store, so Android asks you to allow installing it.'
-            : ''}</p>
-          <div class="pills">
-            <span class="pill pill-done">Records, transcribes and writes notes · working</span>
-            <span class="pill pill-done">Cloud-free by default · working</span>
-            <span class="pill pill-done">Mandarin and 25 European languages · working</span>
-            <span class="pill pill-done">Speaker names and voice separation · working</span>
-            <span class="pill pill-done">Android companion · working</span>
-            <span class="pill pill-done">Phone and Mac sync · working</span>
-            <span class="pill pill-next">Per-meeting cloud switch · next</span>
-          </div>
-        </div>
-
-        <div class="d-actions">
-          ${download ? `<a class="btn btn-serra" href="${download.url}" data-track="download-mirna-mac/details">${icons.download} Download the beta for Mac</a>` : ''}
-          ${download?.android ? `<a class="btn btn-serra" href="${download.android.url}" data-track="download-mirna-android/details">${icons.download} Download for Android</a>` : ''}
-          <a class="btn ${download ? 'btn-outline' : 'btn-serra'}" href="${github}">${icons.code} ${download ? 'Source on GitHub' : 'Build it from source on GitHub'}</a>
-          <button type="button" class="btn btn-outline" data-action="top">Back to top</button>
-        </div>
-      </div>
-    </div>`,
+  // No details below the fold for now, so there's no Know more.
+  details: null,
 };

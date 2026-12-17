@@ -2,6 +2,8 @@
 
 A one-page site for my apps, to live at viniciuswerneck.com. Each app gets the whole screen in its own colours and motion. A stack of cards in the bottom-right corner switches between apps, and "Know more" opens each app's details below.
 
+For now there is one app, and its page is a single link to [mirnaapp.com](https://mirnaapp.com). An app can leave out `details`; then there's no Know more and scrolling down goes to About.
+
 ## Run it locally
 
 The scripts are ES modules, so serve the folder rather than opening `index.html` directly:
@@ -20,7 +22,8 @@ Then open http://localhost:4321.
 | `index.html` | Page shell: top bar, hero, corner fan, details area, About |
 | `css/styles.css` | All styles and animations |
 | `js/content.js` | Site settings (name, email, GitHub) and the list of apps, in fan order |
-| `js/apps/mirna.js` | Mirna: colours, scene, hero, details and card art |
+| `js/apps/mirna.js` | Mirna: colours, scene and card art, and a hero that is a single link to mirnaapp.com |
+| `js/apps/mirna-full.js` | Archived: the full Mirna page from before the pivot (features, video, screenshots, downloads) and its About text. Not imported, kept for reuse |
 | `js/apps/demo-apps.js` | Three placeholder apps that show several apps together |
 | `js/main.js` | Behaviour: switching, fan, Know more, scroll lock, links to each app |
 | `js/icons.js` | Small inline icons |
@@ -36,7 +39,7 @@ Then open http://localhost:4321.
 
 ## Adding an app
 
-1. Copy `js/apps/mirna.js` to `js/apps/<id>.js`. Change `id`, `number`, `name`, `line`, `theme` colours, `scene`, `cardArt`, `hero` and `details`.
+1. Copy `js/apps/mirna-full.js` (the fuller template) to `js/apps/<id>.js`. Change `id`, `number`, `name`, `line`, `theme` colours, `scene`, `cardArt`, `hero` and `details`.
 2. Import it in `js/content.js` and add it to `apps` where it should sit in the fan.
 
 ## Before launch
